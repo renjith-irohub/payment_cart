@@ -3,6 +3,7 @@ import './App.css';
 import { additem, clearcart, removeitem, updatequantity } from './redux/shopslice';
 import { loadStripe } from '@stripe/stripe-js';
 import axios from 'axios';
+import { serverurl } from './utils/url';
 
 const Cart = () => {
     const dispatch = useDispatch();
@@ -24,7 +25,7 @@ const Cart = () => {
         }
 
         try {
-            const res = await axios.post('http://localhost:3000/checkout', { item, totalamount });
+            const res = await axios.post(`${serverurl}/checkout`, { item, totalamount });
             window.location.href = res.data.url;
         } catch (error) {
             console.error("Payment error:", error.response?.data || error.message);
